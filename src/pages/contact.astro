@@ -1,0 +1,62 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { LEGAL, SITE_NAME } from '../site';
+const L = LEGAL;
+---
+
+<LegalPage
+  title="Contact"
+  heading={`Contact ${SITE_NAME}`}
+  showUpdated={false}
+  description={`How to contact ${SITE_NAME} (${LEGAL.entity}): support with a PDF tool, feedback and feature requests, privacy and legal requests, and business enquiries.`}
+  summary={`${SITE_NAME} is run by ${LEGAL.entity}. The quickest way to reach us is email, and we read every message.`}
+>
+  <h2 id="email">Email us</h2>
+  <p>
+    <a href={`mailto:${L.email}`}><strong>{L.email}</strong></a>
+  </p>
+  <p>We reply in English, usually within two business days.</p>
+
+  <h2 id="what">What to write about</h2>
+  <ul>
+    <li>
+      <strong>A tool isn't working:</strong> tell us which tool, what you tried, and your browser
+      and device (for example "Chrome on Windows" or "Safari on iPhone"). Error messages or a
+      screenshot help a lot.
+    </li>
+    <li>
+      <strong>Feedback and feature requests:</strong> a PDF task you'd like a tool for, or a way an
+      existing tool could be easier to use.
+    </li>
+    <li>
+      <strong>Privacy requests:</strong> questions about the data described in our
+      <a href="/privacy">Privacy Policy</a> or our <a href="/cookies">Cookie Policy</a>.
+    </li>
+    <li>
+      <strong>Legal and copyright notices:</strong> see the notice requirements in our
+      <a href="/terms">Terms of Service</a>.
+    </li>
+    <li>
+      <strong>Business and advertising enquiries:</strong> partnerships, press or advertising
+      questions.
+    </li>
+  </ul>
+
+  <h2 id="files">Please don't send us your documents</h2>
+  <p>
+    Every {SITE_NAME} tool runs in your own browser, so we never see your files and never need them
+    to help you. Describe the problem instead, and if a sample helps, make a copy with any personal
+    details removed.
+  </p>
+
+  <h2 id="post">Postal address</h2>
+  <address>
+    {L.entity}<br />
+    {L.address.map((line) => (<>{line}<br /></>))}
+  </address>
+
+  <p>
+    To learn more about who we are and how {SITE_NAME} stays free, see our
+    <a href="/about">About page</a>.
+  </p>
+</LegalPage>

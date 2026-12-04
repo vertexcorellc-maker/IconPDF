@@ -6,7 +6,7 @@ const count = TOOLS.filter((t) => t.ready).length;
 ---
 
 <LegalPage
-  title="About & Contact"
+  title="About"
   heading={`About ${SITE_NAME}`}
   showUpdated={false}
   description={`${SITE_NAME} is a free, private PDF toolkit that runs in your browser, operated by ${LEGAL.entity}. Learn how it works and how to contact us.`}
@@ -49,6 +49,7 @@ const count = TOOLS.filter((t) => t.ready).length;
     {L.address.map((line) => (<>{line}<br /></>))}
     Email: <a href={`mailto:${L.email}`}>{L.email}</a>
   </address>
+  <p>More ways to reach us are on our <a href="/contact">Contact page</a>.</p>
   <p class="muted">
     Please don't email us documents. We never need your files to help, and keeping them off email
     is the whole point.

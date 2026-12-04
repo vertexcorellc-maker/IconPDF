@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE_NAME, TOOLS } from '../site';
+const ready = TOOLS.filter((t) => t.ready && t.slug !== 'remove-background');
+---
+
+<Base title={`Page not found | ${SITE_NAME}`} description="This page doesn't exist on IconPDF." noindex>
+  <article class="legal">
+    <header class="legal-head">
+      <p class="legal-eyebrow mono">404</p>
+      <h1>Page not found</h1>
+      <p class="legal-summary">
+        The page you're looking for doesn't exist or has moved. Pick a tool below, or go to the
+        <a href="/">{SITE_NAME} home page</a>.
+      </p>
+    </header>
+    <div class="legal-body">
+      <ul>
+        {ready.map((t) => (<li><a href={`/${t.slug}`}>{t.title}</a>: {t.blurb}</li>))}
+      </ul>
+    </div>
+  </article>
+</Base>
