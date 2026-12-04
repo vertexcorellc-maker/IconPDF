@@ -1,23 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE_NAME, TOOLS } from '../site';
-const ready = TOOLS.filter((t) => t.ready && t.slug !== 'remove-background');
+import { TOOLS, TOOL_ICON, SITE_NAME } from '../site';
+const popular = ['merge-pdf', 'compress-pdf', 'split-pdf', 'jpg-to-pdf', 'sign-pdf', 'organize-pdf']
+  .map((s) => TOOLS.find((t) => t.slug === s)!)
+  .filter(Boolean);
 ---
 
-<Base title={`Page not found | ${SITE_NAME}`} description="This page doesn't exist on IconPDF." noindex>
-  <article class="legal">
-    <header class="legal-head">
-      <p class="legal-eyebrow mono">404</p>
-      <h1>Page not found</h1>
-      <p class="legal-summary">
-        The page you're looking for doesn't exist or has moved. Pick a tool below, or go to the
-        <a href="/">{SITE_NAME} home page</a>.
-      </p>
-    </header>
-    <div class="legal-body">
-      <ul>
-        {ready.map((t) => (<li><a href={`/${t.slug}`}>{t.title}</a>: {t.blurb}</li>))}
-      </ul>
-    </div>
-  </article>
+<Base title={`Page not found | ${SITE_NAME}`} description="This page doesn't exist. Pick a free, private PDF tool instead." noindex>
+  <section class="copy notfound">
+    <p class="legal-eyebrow mono">404</p>
+    <h1>This page doesn't exist</h1>
+    <p>The link may be old or mistyped. Every tool is still here, free and running on your device:</p>
+    <ul class="related">
+      {popular.map((t) => (
+        <li>
+          <a href={`/${t.slug}`}>
+            <span class="related-ico" set:html={TOOL_ICON[t.slug]} />
+            <span><strong>{t.title}</strong><span class="related-sub">{t.short}</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p><a href="/">See all tools →</a></p>
+  </section>
 </Base>

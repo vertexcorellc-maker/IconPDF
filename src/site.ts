@@ -135,3 +135,8 @@ export const LEGAL = {
   venue: 'the state and federal courts located in Bernalillo County, New Mexico',
   updated: 'November 27, 2026',
 };
+
+/** Page slug from a URL path: "/compress-pdf", "/compress-pdf/" and "/compress-pdf.html" → "compress-pdf"; home → "". */
+export function pageSlug(pathname: string): string {
+  return pathname.replace(/\.html$/, '').replace(/(^|\/)index$/, '').replace(/^\/+|\/+$/g, '');
+}

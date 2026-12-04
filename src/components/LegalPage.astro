@@ -1,7 +1,7 @@
 ---
 // Shared shell for /privacy, /terms, /cookies, /about and /contact: title, date, readable prose column.
 import Base from '../layouts/Base.astro';
-import { LEGAL, SITE_NAME } from '../site';
+import { LEGAL, SITE_NAME, pageSlug } from '../site';
 
 interface Props {
   title: string;
@@ -11,7 +11,7 @@ interface Props {
   showUpdated?: boolean;
 }
 const { title, heading, description, summary, showUpdated = true } = Astro.props;
-const here = Astro.url.pathname.replace(/\/+$/, '');
+const here = '/' + pageSlug(Astro.url.pathname);
 const links = [
   { href: '/privacy', label: 'Privacy Policy' },
   { href: '/terms', label: 'Terms of Service' },

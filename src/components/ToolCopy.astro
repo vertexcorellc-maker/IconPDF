@@ -1,10 +1,10 @@
 ---
 // Long-form content under each tool: steps, explainer sections, FAQ and related tools.
 // Data lives in src/tool-content.ts; Base.astro emits the matching HowTo + FAQPage schema.
-import { TOOLS, TOOL_ICON } from '../site';
+import { TOOLS, TOOL_ICON, pageSlug } from '../site';
 import { TOOL_CONTENT } from '../tool-content';
 
-const slug = Astro.url.pathname.replace(/^\/+|\/+$/g, '');
+const slug = pageSlug(Astro.url.pathname);
 const c = TOOL_CONTENT[slug];
 const tool = TOOLS.find((t) => t.slug === slug);
 const related = c ? c.related.map((s) => TOOLS.find((t) => t.slug === s)).filter((t) => t && t.ready) : [];

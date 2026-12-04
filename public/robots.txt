@@ -27,4 +27,5 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
+# Plain-text summary for AI assistants: https://iconpdf.com/llms.txt
 Sitemap: https://iconpdf.com/sitemap-index.xml
