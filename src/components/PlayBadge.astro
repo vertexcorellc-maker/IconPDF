@@ -1,0 +1,15 @@
+---
+import { ANDROID_APP_URL } from '../site';
+interface Props {
+  /** Rendered badge height in px (the official artwork keeps its own padding). */
+  height?: number;
+  class?: string;
+}
+const { height = 56, class: cls } = Astro.props;
+// Official, unmodified Google Play badge, as Google's badge guidelines require.
+const BADGE = 'https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png';
+---
+
+<a class:list={['play-badge', cls]} href={ANDROID_APP_URL} target="_blank" rel="noopener" aria-label="Get IconPDF on Google Play">
+  <img src={BADGE} alt="Get it on Google Play" height={height} width={Math.round(height * 646 / 250)} loading="lazy" decoding="async" />
+</a>

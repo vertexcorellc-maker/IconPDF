@@ -1921,3 +1921,36 @@ main > .crumb span {
   letter-spacing: -0.03em;
   margin: 0 0 8px;
 }
+
+/* Google Play badge (footer + home hero). The official artwork has built-in
+   padding, so the negative margins line its visible edge up with nearby text. */
+.play-badge {
+  display: inline-flex;
+  line-height: 0;
+  border-radius: 10px;
+}
+.play-badge img {
+  display: block;
+  width: auto;
+  margin: -6px -8px;
+}
+.play-badge:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+.footer-app {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-basis: 100%;
+}
+.hero-app {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 22px 0 28px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}

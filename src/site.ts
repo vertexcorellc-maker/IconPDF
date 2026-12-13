@@ -2,6 +2,9 @@
 export const SITE_NAME = 'IconPDF';
 export const SITE_TAGLINE = 'Every PDF tool, right in your browser';
 
+/** Native Android app on Google Play (package com.iconpdf.app). */
+export const ANDROID_APP_URL = 'https://play.google.com/store/apps/details?id=com.iconpdf.app';
+
 export interface Tool {
   slug: string;
   title: string;
