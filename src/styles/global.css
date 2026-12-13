@@ -1954,3 +1954,13 @@ main > .crumb span {
   color: var(--muted);
   font-size: 0.8rem;
 }
+
+.footer-app a,
+.hero-app a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.footer-app a:hover,
+.hero-app a:hover {
+  color: var(--text);
+}

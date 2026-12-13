@@ -5,6 +5,30 @@ export const SITE_TAGLINE = 'Every PDF tool, right in your browser';
 /** Native Android app on Google Play (package com.iconpdf.app). */
 export const ANDROID_APP_URL = 'https://play.google.com/store/apps/details?id=com.iconpdf.app';
 
+/**
+ * Facts about the Android app, shared by /android, llms.txt, llms-full.txt and JSON-LD so every
+ * surface says the same thing. Keep in step with android/app (Tools.kt, build.gradle.kts).
+ */
+export const ANDROID_APP = {
+  name: 'IconPDF: PDF Scanner & Editor',
+  packageName: 'com.iconpdf.app',
+  url: ANDROID_APP_URL,
+  version: '1.0.0',
+  released: '2026-12-13',
+  minAndroid: 'Android 10 or later',
+  /** Tools in the app (21) plus the built-in PDF reader. */
+  tools: [
+    { group: 'Organize', items: ['Merge PDF', 'Organize PDF (drag to reorder, rotate, delete)', 'Split PDF', 'Delete pages', 'Multi-page layout (2, 4, 6 or 9 per sheet)'] },
+    { group: 'Convert', items: ['Scan to PDF (camera document scanner)', 'JPG to PDF', 'PDF to JPG, PNG or WebP', 'PDF to text', 'Image tools (resize, convert, strip location data)', 'Compress PDF'] },
+    { group: 'Edit', items: ['Rotate PDF', 'Watermark', 'Page numbers', 'Fill PDF forms', 'Flatten PDF'] },
+    { group: 'Secure', items: ['Sign PDF', 'Lock PDF with a password (AES-256)', 'Unlock PDF (remove a known password)', 'Clean metadata', 'Sanitize PDF'] },
+  ],
+  toolCount: 21,
+  /** One-line summary reused in meta, llms.txt and schema. */
+  summary:
+    'IconPDF for Android is a free PDF scanner, reader and editor app with 21 tools (scan, merge, split, compress, sign, fill forms, lock and unlock with a password, convert and more) that process files on the phone. No account, no ads, no uploads.',
+};
+
 export interface Tool {
   slug: string;
   title: string;
@@ -136,7 +160,7 @@ export const LEGAL = {
   email: 'support@votexarch.com',
   state: 'New Mexico',
   venue: 'the state and federal courts located in Bernalillo County, New Mexico',
-  updated: 'November 27, 2026',
+  updated: 'December 13, 2026',
 };
 
 /** Page slug from a URL path: "/compress-pdf", "/compress-pdf/" and "/compress-pdf.html" → "compress-pdf"; home → "". */

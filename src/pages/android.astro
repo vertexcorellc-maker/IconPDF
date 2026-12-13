@@ -1,0 +1,213 @@
+---
+// Official page for the Android app. Answers "is there an IconPDF app", "free PDF scanner app
+// without uploading", "offline PDF editor for Android". Every fact comes from ANDROID_APP in
+// site.ts so this page, llms.txt and the JSON-LD stay identical.
+import Base from '../layouts/Base.astro';
+import PlayBadge from '../components/PlayBadge.astro';
+import { ANDROID_APP as APP, SITE_NAME, LEGAL, TOOLS } from '../site';
+
+const site = 'https://iconpdf.com';
+const updated = '2026-12-13';
+const webCount = TOOLS.filter((t) => t.ready).length;
+
+const shots = [
+  { src: '/android/screen-1.webp', alt: 'Hold-and-slide tool dial on the IconPDF Android home screen' },
+  { src: '/android/screen-3.webp', alt: 'Dragging PDF pages to reorder or delete them in IconPDF for Android' },
+  { src: '/android/screen-4.webp', alt: 'Compress PDF in IconPDF for Android showing real output sizes before saving' },
+  { src: '/android/screen-6.webp', alt: 'Built-in PDF reader in IconPDF for Android' },
+];
+
+const faq = [
+  {
+    q: 'Is there an IconPDF app for Android?',
+    a: `Yes. ${APP.name} is the official IconPDF app for Android, free on Google Play (package ${APP.packageName}). It has ${APP.toolCount} PDF tools and a PDF reader, needs ${APP.minAndroid}, and processes every file on the phone.`,
+  },
+  {
+    q: 'Does the IconPDF Android app upload my PDFs?',
+    a: 'No. Every tool in the app works on the PDF on your phone. The app has no IconPDF servers to send files to, no account and no ads. The document scanner is provided by Google Play services and also runs on the device.',
+  },
+  {
+    q: 'Is the IconPDF Android app free?',
+    a: 'Yes. It is free to download and use, with no subscription, no in-app purchases, no ads, no watermark on results and no daily limit.',
+  },
+  {
+    q: 'Can I scan documents to PDF with IconPDF on Android?',
+    a: 'Yes. Scan to PDF opens a camera document scanner that finds page edges, straightens and cleans up each page, and lets you add more pages before saving everything as one PDF.',
+  },
+  {
+    q: 'Does the IconPDF app work offline?',
+    a: 'Yes. Merging, splitting, compressing, signing, converting, locking and every other tool work without an internet connection, because the processing happens on the phone. The first use of the scanner may need a connection so Google Play services can download its scanning module.',
+  },
+  {
+    q: 'What can the Android app do that the website cannot?',
+    a: `The app adds camera scanning, password lock and unlock (AES-256), PDF form filling, flattening, PDF to text, image tools, a delete-pages tool and a PDF reader, on top of the ${webCount} tools also available at iconpdf.com. It also opens PDFs shared from other apps.`,
+  },
+  {
+    q: 'Is IconPDF available for iPhone?',
+    a: 'There is no iPhone app yet. On iPhone and iPad, every IconPDF tool works in Safari at iconpdf.com with the same privacy: files stay on the device.',
+  },
+];
+
+const app = {
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  '@id': `${site}/android#app`,
+  name: APP.name,
+  alternateName: 'IconPDF for Android',
+  description: APP.summary,
+  url: `${site}/android`,
+  installUrl: APP.url,
+  downloadUrl: APP.url,
+  identifier: APP.packageName,
+  operatingSystem: APP.minAndroid,
+  applicationCategory: 'UtilitiesApplication',
+  applicationSubCategory: 'PDF scanner and editor',
+  softwareVersion: APP.version,
+  datePublished: APP.released,
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  featureList: APP.tools.flatMap((g) => g.items).concat('PDF reader with zoom and go-to-page'),
+  screenshot: shots.map((s) => `${site}${s.src}`),
+  image: `${site}/android/icon-512.png`,
+  publisher: { '@type': 'Organization', name: LEGAL.entity, url: `${site}/` },
+  author: { '@type': 'Organization', name: SITE_NAME, url: `${site}/` },
+  sameAs: [APP.url],
+};
+
+const crumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+    { '@type': 'ListItem', position: 2, name: 'Android app', item: `${site}/android` },
+  ],
+};
+---
+
+<Base
+  title={`IconPDF for Android: Free PDF Scanner & Editor App, No Uploads | ${SITE_NAME}`}
+  description={`Free Android app to scan, merge, compress, sign, fill and lock PDFs on your phone. ${APP.toolCount} tools plus a PDF reader, works offline, no account, no ads, no uploads.`}
+  ogImage="/android/screen-1.webp"
+  faq={faq}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(app)} />
+  <script type="application/ld+json" set:html={JSON.stringify(crumbs)} />
+  <article class="legal guide app-page">
+    <header class="legal-head">
+      <p class="legal-eyebrow mono">Android app</p>
+      <h1>IconPDF for Android: a free PDF scanner and editor that never uploads your files</h1>
+      <p class="legal-date mono">Version {APP.version} · Updated <time datetime={updated}>December 13, 2026</time></p>
+      <p class="legal-summary">
+        <strong>{APP.name}</strong> is the official {SITE_NAME} app for Android phones and tablets. It
+        scans paper documents to PDF and lets you merge, split, compress, sign, fill, lock and convert
+        PDFs, with {APP.toolCount} tools and a built-in PDF reader. Every file is processed on the phone
+        itself: no account, no ads, no uploads, and it works offline. Free on Google Play for
+        {' '}{APP.minAndroid}.
+      </p>
+      <div class="app-cta">
+        <PlayBadge height={64} />
+        <span class="mono">Free · No ads · No account · {APP.minAndroid}</span>
+      </div>
+    </header>
+
+    <div class="app-shots" role="list">
+      {shots.map((s) => (
+        <figure role="listitem">
+          <img src={s.src} alt={s.alt} width="270" height="480" loading="lazy" decoding="async" />
+        </figure>
+      ))}
+    </div>
+
+    <div class="legal-body">
+      <h2 id="tools">What the app does: {APP.toolCount} PDF tools</h2>
+      <p>The tools are grouped the same way as on iconpdf.com. Hold the tool dial and slide to pick one, or open a file (or share one to IconPDF from another app) and pick from the tools that fit it.</p>
+      {APP.tools.map((g) => (
+        <>
+          <h3>{g.group}</h3>
+          <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+        </>
+      ))}
+      <h3>Read</h3>
+      <ul><li>PDF reader with pinch zoom and go-to-page, which also opens PDFs from your file manager, email or chat apps.</li></ul>
+
+      <h2 id="privacy">How it keeps your files private</h2>
+      <ul>
+        <li><strong>On-device processing.</strong> Merging, compressing, signing, locking and every other tool run on the phone using the open-source PDFBox library and Android's own PDF renderer. There is no IconPDF server that receives files.</li>
+        <li><strong>No account, no ads, no tracking SDKs.</strong> The app contains no advertising or analytics code.</li>
+        <li><strong>Scanner runs on the device.</strong> Scanning uses Google's ML Kit document scanner from Google Play services, which processes images on the phone. Google Play services may send Google anonymous diagnostics about the scanner, as declared in the app's Data safety section.</li>
+        <li><strong>No permissions of its own.</strong> The app does not ask for storage or camera permissions: you choose files with Android's file picker, and the scanner handles the camera.</li>
+      </ul>
+      <p>Details are in the <a href="/privacy#android">privacy policy</a>.</p>
+
+      <h2 id="compare">Android app vs iconpdf.com in the browser</h2>
+      <div class="legal-table-wrap">
+        <table class="legal-table">
+          <thead><tr><th></th><th>Android app</th><th>iconpdf.com (any browser)</th></tr></thead>
+          <tbody>
+            <tr><td>Price</td><td>Free, no ads</td><td>Free, supported by ads</td></tr>
+            <tr><td>Where files are processed</td><td>On the phone</td><td>In the browser, on your device</td></tr>
+            <tr><td>Number of tools</td><td>{APP.toolCount} plus a PDF reader</td><td>{webCount}</td></tr>
+            <tr><td>Scan with the camera</td><td>Yes</td><td>No (use JPG to PDF with photos)</td></tr>
+            <tr><td>Password lock and unlock</td><td>Yes (AES-256)</td><td>Not yet</td></tr>
+            <tr><td>Fill and flatten PDF forms</td><td>Yes</td><td>Not yet</td></tr>
+            <tr><td>Works offline</td><td>Yes</td><td>Yes, once the page has loaded</td></tr>
+            <tr><td>Devices</td><td>{APP.minAndroid}</td><td>Windows, Mac, Linux, ChromeOS, Android, iPhone, iPad</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="install">How to install</h2>
+      <ol>
+        <li>Open <a href={APP.url} rel="noopener">IconPDF on Google Play</a>, or search Google Play for "IconPDF".</li>
+        <li>Tap <strong>Install</strong>. The app is free and asks for no sign-in.</li>
+        <li>Open it and tap <strong>Open a file</strong>, <strong>Scan</strong>, or hold the tool dial and slide to a tool.</li>
+      </ol>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      {faq.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))}
+    </div>
+  </article>
+</Base>
+
+<style>
+  .app-cta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .app-shots {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 8px 0 32px;
+  }
+  .app-shots figure {
+    margin: 0;
+  }
+  .app-shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+  }
+  @media (max-width: 720px) {
+    .app-shots {
+      grid-template-columns: repeat(4, 62%);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+    .app-shots figure {
+      scroll-snap-align: start;
+    }
+  }
+</style>

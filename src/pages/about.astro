@@ -1,6 +1,6 @@
 ---
 import LegalPage from '../components/LegalPage.astro';
-import { LEGAL, SITE_NAME, TOOLS } from '../site';
+import { LEGAL, SITE_NAME, TOOLS, ANDROID_APP } from '../site';
 const L = LEGAL;
 const count = TOOLS.filter((t) => t.ready).length;
 ---
@@ -25,6 +25,14 @@ const count = TOOLS.filter((t) => t.ready).length;
     There are no accounts, subscriptions or paywalls. {SITE_NAME} is supported by advertising,
     which never has access to your files. Because the processing happens on your computer, our
     running costs stay low enough to keep every tool free and unlimited.
+  </p>
+
+  <h2 id="android">On Android, too</h2>
+  <p>
+    {SITE_NAME} is also a free Android app, <a href="/android">{ANDROID_APP.name}</a>, with
+    {ANDROID_APP.toolCount} tools, a camera scanner and a PDF reader. It follows the same rules as the
+    website: everything is processed on the phone, with no account and no uploads, and the app
+    has no ads at all. <a href={ANDROID_APP.url} rel="noopener">Get it on Google Play</a>.
   </p>
 
   <h2 id="principles">Our principles</h2>

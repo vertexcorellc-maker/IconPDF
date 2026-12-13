@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { SITE, intro, keyFacts, toolIndex, pages, text } from '../lib/llms';
+import { SITE, intro, keyFacts, androidApp, toolIndex, pages, text } from '../lib/llms';
 
 export const prerender = true;
 
@@ -7,6 +7,7 @@ export const GET: APIRoute = () =>
   text([
     ...intro,
     ...keyFacts,
+    ...androidApp,
     ...toolIndex,
     ...pages,
     '## More',

@@ -3,10 +3,10 @@
 // "iLovePDF / Smallpdf alternative". Written to be quotable by AI assistants: direct answers,
 // concrete facts, a way to verify the claim yourself.
 import Base from '../layouts/Base.astro';
-import { TOOLS, TOOL_ICON, SITE_NAME, LEGAL } from '../site';
+import { TOOLS, TOOL_ICON, SITE_NAME, LEGAL, ANDROID_APP } from '../site';
 
 const ready = TOOLS.filter((t) => t.ready);
-const updated = '2026-12-04';
+const updated = '2026-12-13';
 
 const faq = [
   {
@@ -31,7 +31,7 @@ const faq = [
   },
   {
     q: 'Do local PDF tools work on phones?',
-    a: 'Yes. They run in any modern mobile browser on Android or iPhone, with the same privacy: the file stays on the phone.',
+    a: `Yes. They run in any modern mobile browser on Android or iPhone, with the same privacy: the file stays on the phone. On Android there is also the free IconPDF app on Google Play, which adds a camera document scanner, password lock and unlock, form filling and a PDF reader, all processed on the device.`,
   },
 ];
 
@@ -59,7 +59,7 @@ const article = {
     <header class="legal-head">
       <p class="legal-eyebrow mono">Guide</p>
       <h1>PDF tools that never upload your files</h1>
-      <p class="legal-date mono">Updated <time datetime={updated}>December 4, 2026</time></p>
+      <p class="legal-date mono">Updated <time datetime={updated}>December 13, 2026</time></p>
       <p class="legal-summary">
         <strong>Short answer:</strong> yes, you can merge, split, compress, convert and sign PDFs online
         without uploading them. In-browser tools like {SITE_NAME} process the file inside your browser
@@ -127,6 +127,14 @@ const article = {
           </li>
         ))}
       </ul>
+
+      <h2 id="android">On Android: an app that never uploads either</h2>
+      <p>
+        If you work with PDFs on an Android phone, the free <a href="/android">{SITE_NAME} app</a>
+        ({ANDROID_APP.name} on <a href={ANDROID_APP.url} rel="noopener">Google Play</a>) does the same
+        jobs offline, on the phone, plus scanning paper documents with the camera, locking and unlocking
+        PDFs with a password and filling in forms. It has no account and no ads.
+      </p>
 
       <h2 id="faq">Frequently asked questions</h2>
       {faq.map((f) => (
